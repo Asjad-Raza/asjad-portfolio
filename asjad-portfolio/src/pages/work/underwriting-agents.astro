@@ -1,0 +1,29 @@
+---
+import CaseFile from '../../layouts/CaseFile.astro';
+import PipelineScene from '../../components/PipelineScene.astro';
+import { featured } from '../../data/site';
+const project = featured.find((f) => f.slug === 'underwriting-agents')!;
+const around = [
+  ['Guidewire PolicyCenter', 'System of record. Designed the integration architecture so submissions flow in and decisions flow back.'],
+  ['Genesys Cloud CX', 'Contact-centre platform, part of the integration architecture.'],
+  ['Claude voice agent', 'Scoped a Claude-powered voice agent to handle inbound calls.'],
+];
+---
+<CaseFile project={project}>
+  <PipelineScene slot="scene" />
+  <div slot="extra" class="cf-row" data-reveal="up">
+    <p class="cf-k mono"><span class="sig">§02.1</span> Around the pipeline</p>
+    <ul class="around" data-stagger>
+      {around.map(([t, d]) => <li><b>{t}</b><p>{d}</p></li>)}
+    </ul>
+  </div>
+</CaseFile>
+
+<style>
+  .around { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-2); }
+  .around li { padding: 16px 18px 16px 0; display: grid; gap: 6px; align-content: start; }
+  .around li + li { padding-left: 18px; border-left: 1px solid var(--line); }
+  .around b { font-family: var(--f-display); font-stretch: 112%; text-transform: uppercase; font-size: 16px; }
+  .around p { color: var(--ink-2); font-size: 15px; }
+  @media (max-width: 760px) { .around { grid-template-columns: 1fr; } .around li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
+</style>

@@ -1,0 +1,282 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { person, seo } from '../data/site';
+import { hasCv, cvHref } from '../lib/cv';
+
+interface Props { title?: string; description?: string }
+const { title = seo.title, description = seo.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
+
+const nav = [
+  { href: '/#work', label: 'Work', n: '01' },
+  { href: '/#log', label: 'Log', n: '02' },
+  { href: '/#stack', label: 'Stack', n: '03' },
+  { href: '/about', label: 'About', n: '04' },
+  { href: '/#contact', label: 'Contact', n: '05' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  jobTitle: 'AI Engineer',
+  url: Astro.site?.href,
+  email: `mailto:${person.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressCountry: 'IN' },
+  worksFor: { '@type': 'Organization', name: 'Quadrant Technologies' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Osmania University' },
+  sameAs: [person.linkedin],
+  knowsAbout: ['AI Engineering', 'Large language models', 'Agentic AI', 'Computer vision', 'Document AI', 'Claude API', 'Model Context Protocol', 'Python', 'FastAPI', 'NestJS', 'React'],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0b0c0b" />
+    <meta name="author" content={person.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('motion');
+        try {
+          if (!sessionStorage.getItem('booted') && location.pathname === '/') d.classList.add('boot');
+          if (sessionStorage.getItem('wipe')) d.classList.add('wipe-in');
+        } catch (e) {}
+        // Safety net: if the motion script never starts, show everything.
+        setTimeout(function () { if (!window.__motionReady) d.classList.remove('motion', 'boot', 'wipe-in'); }, 2500);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- boot sequence: first visit of a session, home page only, ~1.3 s -->
+    <div class="boot-screen" aria-hidden="true" data-boot>
+      <div class="boot-lines mono" data-boot-lines>
+        <p>&gt; init asjad.raza <span>ok</span></p>
+        <p>&gt; load models: qwen2.5-vl, claude <span>ok</span></p>
+        <p>&gt; attach tools: mcp, fastapi, nestjs <span>ok</span></p>
+        <p>&gt; status: available for ai engineer roles <span>ok</span></p>
+      </div>
+      <div class="boot-bar"><span data-boot-bar></span></div>
+    </div>
+
+    <!-- page transition panel -->
+    <div class="wipe" aria-hidden="true" data-wipe><span class="mono">LOADING</span></div>
+
+    <!-- viewfinder frame (desktop) -->
+    <div class="frame" aria-hidden="true">
+      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+    </div>
+
+    <!-- crosshair (fine pointers only) -->
+    <div class="xhair" aria-hidden="true" data-xhair>
+      <i class="xh-v"></i><i class="xh-h"></i><i class="xh-box"></i>
+    </div>
+
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar" data-topbar>
+      <a href="/" class="tb-id" aria-label={`${person.name}, home`}>
+        <span class="live"></span>
+        <span class="tb-name">{person.name}</span>
+        <span class="tb-role">/ AI Engineer</span>
+      </a>
+      <nav class="tb-nav" aria-label="Main">
+        {nav.map((n) => <a href={n.href} data-scramble-hover><span class="tb-n">{n.n}</span>{n.label}</a>)}
+      </nav>
+      <div class="tb-right">
+        <span class="tb-clock" title="Hyderabad"><span class="label">HYD</span> <b data-clock="Asia/Kolkata">--:--</b></span>
+        <span class="tb-clock" title="Auckland"><span class="label">AKL</span> <b data-clock="Pacific/Auckland">--:--</b></span>
+        {hasCv ? (
+          <a class="key tb-cta" href={cvHref} download><Icon name="download" /> CV</a>
+        ) : (
+          <a class="key tb-cta" href="/#contact">Hire me</a>
+        )}
+        <button class="tb-menu mono" type="button" data-menu-open aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" data-menu hidden>
+      <div class="menu-top">
+        <span class="label">Navigation</span>
+        <button class="tb-menu mono" type="button" data-menu-close>Close</button>
+      </div>
+      <nav class="menu-nav" aria-label="Mobile">
+        {nav.map((n, i) => <a href={n.href} style={`--i:${i}`}><span class="mono">{n.n}</span>{n.label}</a>)}
+      </nav>
+      <div class="menu-foot">
+        <p class="label">HYD <b data-clock="Asia/Kolkata">--:--</b> · AKL <b data-clock="Pacific/Auckland">--:--</b></p>
+        <div class="keys">
+          <a class="key solid" href={`mailto:${person.email}`}><Icon name="mail" /> Email</a>
+          {hasCv && <a class="key" href={cvHref} download><Icon name="download" /> CV</a>}
+        </div>
+      </div>
+    </div>
+
+    <!-- bottom readout -->
+    <div class="hud" aria-hidden="true">
+      <span class="hud-l"><span class="label">Scroll</span> <b class="mono" data-hud-pct>000%</b> <i class="hud-bar"><i data-hud-bar></i></i></span>
+      <span class="hud-m mono" data-hud-xy>X 0000 · Y 0000</span>
+      <span class="hud-r"><span class="label">§</span> <b class="mono" data-hud-sec>00 / INDEX</b></span>
+    </div>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <p class="display foot-big" aria-hidden="true">End of<br />transmission<span class="sig">■</span></p>
+        <div class="foot-row">
+          <p class="label">© {new Date().getFullYear()} {person.name} · Hyderabad, India</p>
+          <div class="foot-links">
+            <a href={`mailto:${person.email}`} class="label">Email</a>
+            <a href={person.linkedin} target="_blank" rel="noopener" class="label">LinkedIn ↗</a>
+            {hasCv && <a href={cvHref} download class="label">CV</a>}
+          </div>
+          <p class="label">Built by hand · Astro + GSAP</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/app.ts';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 90; height: var(--top);
+    display: flex; align-items: center; gap: 24px; padding: 0 var(--gutter);
+    background: linear-gradient(var(--bg) 30%, rgb(11 12 11 / 0));
+    font-family: var(--f-mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .tb-id { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap; min-width: 0; overflow: hidden; }
+  .tb-name { overflow: hidden; text-overflow: ellipsis; }
+  .tb-name { font-weight: 700; color: var(--ink); }
+  .tb-role { color: var(--ink-3); }
+  .tb-nav { display: flex; gap: 2px; margin-left: auto; }
+  .tb-nav a { padding: 8px 12px; text-decoration: none; color: var(--ink-2); transition: color 0.2s; }
+  .tb-nav a:hover { color: var(--signal); }
+  .tb-n { color: var(--ink-4); margin-right: 6px; }
+  .tb-right { display: flex; align-items: center; gap: 18px; flex: none; }
+  .tb-clock { white-space: nowrap; }
+  .tb-clock b { color: var(--ink); font-weight: 600; }
+  .tb-cta { min-height: 38px; padding: 0 14px; font-size: 12px; }
+  .tb-menu { display: none; background: none; border: 1px solid var(--line-3); color: var(--ink); padding: 9px 14px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+  @media (max-width: 1100px) { .tb-clock { display: none; } }
+  @media (max-width: 860px) {
+    .tb-nav, .tb-cta, .tb-role { display: none; }
+    .tb-menu { display: inline-block; }
+    .tb-right { margin-left: auto; }
+  }
+
+  /* ---------- menu ---------- */
+  .menu { position: fixed; inset: 0; z-index: 120; background: var(--bg); display: grid; grid-template-rows: auto 1fr auto; padding: 14px var(--gutter) 28px; }
+  .menu[hidden] { display: none; }
+  .menu-top { display: flex; justify-content: space-between; align-items: center; height: 40px; }
+  .menu-nav { display: grid; align-content: center; gap: 2px; }
+  .menu-nav a {
+    overflow-wrap: anywhere;
+    display: flex; align-items: baseline; gap: 14px; text-decoration: none; padding: 6px 0; border-bottom: 1px solid var(--line);
+    font-family: var(--f-display); font-stretch: 125%; font-weight: 800; font-size: clamp(min(36px, 10.0vw), 12vw, 64px); text-transform: uppercase; line-height: 1;
+    animation: menu-in 0.6s var(--ease) both; animation-delay: calc(var(--i) * 70ms + 80ms);
+  }
+  .menu-nav a span { font-size: 12px; color: var(--signal); font-weight: 500; }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(30px); } }
+  .menu-foot { display: grid; gap: 16px; }
+
+  /* ---------- bottom HUD ---------- */
+  .hud {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; height: 40px; padding: 0 var(--gutter);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; pointer-events: none;
+    background: linear-gradient(rgb(11 12 11 / 0), var(--bg) 70%);
+    font-size: 12px;
+  }
+  .hud b { color: var(--ink); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; }
+  .hud-l, .hud-r { display: inline-flex; align-items: center; gap: 10px; }
+  .hud-bar { display: inline-block; width: 90px; height: 2px; background: var(--line-2); position: relative; }
+  .hud-bar i { position: absolute; inset: 0; background: var(--signal); transform-origin: 0 50%; transform: scaleX(0); }
+  .hud-m { color: var(--ink-4); letter-spacing: 0.08em; }
+  @media (max-width: 860px) { .hud-m, .hud-bar { display: none; } .hud { height: 34px; } }
+
+  /* ---------- frame ---------- */
+  .frame { position: fixed; inset: 10px; z-index: 70; pointer-events: none; border: 1px solid var(--line); }
+  .frame .c { position: absolute; width: 14px; height: 14px; border-color: var(--line-3); border-style: solid; }
+  .frame .tl { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+  .frame .tr { top: -1px; right: -1px; border-width: 1px 1px 0 0; }
+  .frame .bl { bottom: -1px; left: -1px; border-width: 0 0 1px 1px; }
+  .frame .br { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+  @media (max-width: 860px) { .frame { display: none; } }
+
+  /* ---------- crosshair ---------- */
+  .xhair { position: fixed; inset: 0; z-index: 85; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+  .xhair.on { opacity: 1; }
+  .xh-v, .xh-h { position: absolute; background: rgb(237 235 228 / 0.07); }
+  .xh-v { top: 0; bottom: 0; width: 1px; left: 0; }
+  .xh-h { left: 0; right: 0; height: 1px; top: 0; }
+  .xh-box { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 1px solid var(--signal); transition: width 0.3s var(--ease), height 0.3s var(--ease), margin 0.3s var(--ease), background 0.3s; }
+  .xhair.hot .xh-box { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: var(--signal-dim); }
+  @media (pointer: coarse) { .xhair { display: none; } }
+
+  /* ---------- grain ---------- */
+  /* Stays inside the screen: on phones, anything (even a fixed layer) reaching past the edge makes the browser
+     zoom the whole page out. The texture moves, not the layer. */
+  .grain {
+    position: fixed; inset: 0; z-index: 95; pointer-events: none; opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 0.9s steps(4) infinite;
+  }
+  @keyframes grain { 0% { background-position: 0 0; } 25% { background-position: -37px 23px; } 50% { background-position: 29px -41px; } 75% { background-position: -19px -13px; } }
+
+  /* ---------- boot + wipe ---------- */
+  .boot-screen, .wipe { display: none; }
+  .boot .boot-screen {
+    display: grid; position: fixed; inset: 0; z-index: 200; background: var(--bg); align-content: center; justify-items: start;
+    padding: 0 var(--gutter); gap: 22px;
+  }
+  .boot-lines { display: grid; gap: 6px; font-size: clamp(13px, 1.6vw, 16px); color: var(--ink-2); }
+  .boot-lines span { color: var(--signal); }
+  .boot-bar { width: min(420px, 80vw); height: 2px; background: var(--line-2); }
+  .boot-bar span { display: block; height: 100%; background: var(--signal); transform-origin: 0 50%; transform: scaleX(0); }
+  .wipe { position: fixed; inset: 0; z-index: 210; background: var(--signal); color: var(--signal-ink); place-items: end start; padding: 28px var(--gutter); font-size: 13px; letter-spacing: 0.2em; transform: scaleY(0); transform-origin: 50% 100%; }
+  .motion .wipe { display: grid; }
+  .wipe-in .wipe { transform: scaleY(1); }
+
+  /* ---------- footer ---------- */
+  .foot { border-top: 1px solid var(--line); padding: clamp(56px, 8vw, 96px) 0 64px; overflow: hidden; }
+  .foot-inner { display: grid; gap: 40px; }
+  .foot-big { font-size: clamp(min(28px, 7.8vw), 8.4vw, 150px); color: var(--ink-4); }
+  .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; align-items: center; }
+  .foot-links { display: flex; gap: 22px; }
+  .foot-links a { text-decoration: none; }
+  .foot-links a:hover { color: var(--signal); }
+
+  main { padding-top: var(--top); }
+</style>

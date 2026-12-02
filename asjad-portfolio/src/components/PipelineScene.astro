@@ -1,0 +1,98 @@
+---
+// Scroll-driven: a data packet travels a snaking path through the six agent stages.
+// The path is computed from where the stage boxes actually land, so it works at any width.
+import { pipelineStages } from '../data/site';
+const logs = [
+  'submission pack parsed · 14 documents',
+  'appetite + compliance rules · pass',
+  'peer set built · 12 comparable risks',
+  'sector + market context attached',
+  'coverage options proposed · 3',
+  'report drafted with reasoning',
+];
+---
+<div class="ps" data-pipe>
+  <div class="ps-board" data-ps-board>
+    <svg class="ps-svg" aria-hidden="true">
+      <path class="ps-path-bg" data-ps-bg d="" />
+      <path class="ps-path" data-ps-path d="" />
+      <rect class="ps-packet" data-ps-packet width="12" height="12" x="-6" y="-6" />
+    </svg>
+    <ol class="ps-nodes">
+      {pipelineStages.map((s) => (
+        <li class="ps-node on" data-ps-node>
+          <span class="ps-n mono">0{s.n}</span>
+          <span class="ps-t">{s.title}</span>
+          <span class="ps-d">{s.text}</span>
+        </li>
+      ))}
+      <li class="ps-node ps-report on" data-ps-node>
+        <span class="ps-n mono">✓</span>
+        <span class="ps-t">Underwriter-ready report</span>
+        <span class="ps-d">Risk summary, coverage options and the reasoning behind them.</span>
+      </li>
+    </ol>
+  </div>
+  <div class="ps-log mono" aria-hidden="true">
+    <p class="ps-log-head label">agent log · illustrative</p>
+    {logs.map((l, i) => <p class="on" data-ps-log><span class="ps-tag">[{String(i + 1).padStart(2, '0')}]</span> {l} <span class="sig">✓</span></p>)}
+    <p class="on ps-final" data-ps-log>→ ready for the underwriter</p>
+  </div>
+</div>
+
+<style>
+  .ps { display: grid; gap: 16px; }
+  .ps-board { position: relative; }
+  .ps-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 0; }
+  .ps-path-bg { fill: none; stroke: var(--line-2); stroke-width: 1.5; stroke-dasharray: 3 5; }
+  .ps-path { fill: none; stroke: var(--signal); stroke-width: 2; }
+  .ps-packet { fill: var(--signal); }
+  .ps-nodes { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 26px; }
+  .ps-node {
+    display: grid; gap: 6px; align-content: start; padding: 14px; min-height: 118px;
+    background: var(--bg); border: 1px solid var(--line-2); transition: border-color 0.35s, background 0.35s;
+  }
+  .ps-n { font-size: 12px; color: var(--ink-4); transition: color 0.35s; }
+  .ps-t { font-family: var(--f-display); font-stretch: 112%; font-weight: 700; font-size: 15.5px; line-height: 1.15; text-transform: uppercase; color: var(--ink-3); transition: color 0.35s; }
+  .ps-d { font-size: 13px; line-height: 1.45; color: var(--ink-4); transition: color 0.35s; }
+  .ps-node.on { border-color: var(--signal); background: #10130c; }
+  .ps-node.on .ps-n { color: var(--signal); }
+  .ps-node.on .ps-t { color: var(--ink); }
+  .ps-node.on .ps-d { color: var(--ink-2); }
+  /* snake: 1 2 3 / 6 5 4 / report */
+  .ps-node:nth-child(4) { grid-area: 2 / 3; }
+  .ps-node:nth-child(5) { grid-area: 2 / 2; }
+  .ps-node:nth-child(6) { grid-area: 2 / 1; }
+  .ps-report { grid-area: 3 / 1 / 4 / 4; min-height: 0; }
+  .ps-log { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 24px; padding: 12px 14px; border: 1px solid var(--line-2); background: var(--panel); font-size: 12.5px; color: var(--ink-2); }
+  .ps-log-head { grid-column: 1 / -1; font-size: 10.5px; padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+  .ps-final { grid-column: 1 / -1; }
+  .ps-log p { opacity: 0.18; transition: opacity 0.3s; }
+  .ps-log p.on { opacity: 1; }
+  .ps-log .ps-log-head { opacity: 1; }
+  .ps-tag { color: var(--ink-4); }
+  .ps-final { color: var(--signal); }
+
+  /* short laptop screens: keep the pinned scene inside the viewport */
+  @media (min-width: 1001px) and (max-height: 860px) {
+    .ps-node { min-height: 0; padding: 12px; }
+    .ps-d { display: none; }
+    .ps-report .ps-d { display: block; }
+    .ps-nodes { gap: 26px 22px; }
+  }
+  @media (max-width: 760px) {
+    .ps { gap: 12px; }
+    .ps-nodes { grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+    /* snake: 1 2 / 4 3 / 5 6 / report */
+    .ps-node:nth-child(3) { grid-area: 2 / 2; }
+    .ps-node:nth-child(4) { grid-area: 2 / 1; }
+    .ps-node:nth-child(5) { grid-area: 3 / 1; }
+    .ps-node:nth-child(6) { grid-area: 3 / 2; }
+    .ps-report { grid-area: 4 / 1 / 5 / 3; }
+    .ps-node { min-height: 0; padding: 10px; gap: 3px; }
+    .ps-t { font-size: 12.5px; }
+    .ps-d { display: none; }
+    .ps-report .ps-d { display: block; font-size: 12px; }
+    .ps-log { font-size: 10.5px; padding: 10px; gap: 4px; grid-template-columns: 1fr; }
+  }
+</style>

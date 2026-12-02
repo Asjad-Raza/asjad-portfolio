@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Signal lost | Asjad Raza">
+  <section class="nf" data-section="ERR / 404">
+    <canvas class="nf-ascii" data-ascii aria-hidden="true"></canvas>
+    <div class="wrap nf-inner">
+      <p class="label"><span class="sig">ERR 404</span> · signal lost</p>
+      <h1 class="display nf-code" data-decode="hero">Not found</h1>
+      <p class="lead">This page didn't make it to production.</p>
+      <a class="key solid" href="/">Back to index <Icon name="arrow" /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { position: relative; min-height: calc(100svh - var(--top)); display: grid; align-items: center; overflow: hidden; }
+  .nf-ascii { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.6; }
+  .nf-inner { display: grid; gap: 22px; justify-items: start; }
+  .nf-code { font-size: clamp(min(56px, 15.6vw), 13vw, 200px); color: var(--signal); }
+</style>

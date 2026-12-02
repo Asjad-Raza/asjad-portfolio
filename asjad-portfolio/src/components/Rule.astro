@@ -1,0 +1,9 @@
+---
+interface Props { num: string; title: string; meta?: string }
+const { num, title, meta } = Astro.props;
+---
+<div class="rule" data-rule>
+  <span><span class="rule-num">[{num}]</span> <span class="rule-title" data-decode>{title}</span></span>
+  <span class="rule-line" data-rule-line></span>
+  {meta ? <span>{meta}</span> : <span></span>}
+</div>

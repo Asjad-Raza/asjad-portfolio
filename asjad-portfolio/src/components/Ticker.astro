@@ -1,0 +1,24 @@
+---
+// A data tape. Speed and direction follow how fast and which way the visitor scrolls.
+interface Props { items: string[]; reverse?: boolean; big?: boolean }
+const { items, reverse = false, big = false } = Astro.props;
+const run = [...items, ...items];
+---
+<div class:list={['ticker', { big }]} data-ticker data-dir={reverse ? -1 : 1} aria-hidden="true">
+  <div class="tk-track" data-tk-track>
+    {[0, 1].map(() => (
+      <div class="tk-run">{run.map((t) => <span class="tk-item">{t}<i class="tk-sep"></i></span>)}</div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .ticker { overflow: hidden; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); padding: 14px 0; background: var(--bg); }
+  .tk-track { display: flex; width: max-content; will-change: transform; }
+  .tk-run { display: flex; flex: none; }
+  .tk-item { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; white-space: nowrap; font: 500 14px var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+  .tk-sep { width: 8px; height: 8px; background: var(--signal); }
+  .big .tk-item { font-family: var(--f-display); font-stretch: 125%; font-weight: 800; font-size: clamp(min(32px, 8.9vw), 6vw, 84px); letter-spacing: -0.01em; color: transparent; -webkit-text-stroke: 1.2px var(--line-3); gap: 32px; padding-right: 32px; }
+  .big .tk-sep { width: 0.35em; height: 0.35em; font-size: clamp(min(32px, 8.9vw), 6vw, 84px); }
+  .big .tk-item:nth-child(3n + 2) { color: var(--ink); -webkit-text-stroke: 0; }
+</style>

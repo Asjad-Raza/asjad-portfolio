@@ -1,0 +1,94 @@
+---
+// Horizontal gallery driven by vertical scroll (pinned). Without motion it is a native swipe strip.
+import Icon from './Icon.astro';
+import { featured, mihwarModules } from '../data/site';
+const p = featured.find((f) => f.slug === 'mihwar')!;
+interface Props { showIntro?: boolean }
+const { showIntro = true } = Astro.props;
+---
+<div class="ms" data-hscroll>
+  <div class="ms-viewport" data-hs-viewport>
+    <div class="ms-track" data-hs-track>
+      {showIntro && (
+        <div class="ms-panel ms-intro">
+          <p class="label"><span class="sig">{p.code}</span> · {p.kicker}</p>
+          <h3 class="display ms-title">Mihwar</h3>
+          <p class="ms-line">{p.oneLiner}</p>
+          <ul class="ms-traction">
+            <li><b class="display" data-count="5">5</b><span>organisations live</span></li>
+            <li><b class="display" data-count="3">3</b><span>paying businesses</span></li>
+            <li><b class="display" data-count="2">2</b><span>NGOs</span></li>
+          </ul>
+          <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
+          <p class="label ms-hint">Scroll → 9 modules</p>
+        </div>
+      )}
+      {mihwarModules.map((m, i) => (
+        <article class="ms-panel ms-mod" data-hs-panel>
+          <p class="label ms-mlabel"><span>Module</span><span>{String(i + 1).padStart(2, '0')} / 09</span></p>
+          <span class="ms-idx display" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h4 class="display ms-mtitle">{m.title}</h4>
+          <p class="ms-mtext">{m.text}</p>
+          <span class="ms-meter" aria-hidden="true"><i></i></span>
+        </article>
+      ))}
+      <div class="ms-panel ms-outro">
+        <p class="label">Live product</p>
+        <p class="display ms-otitle">See it<br />running.</p>
+        <div class="keys">
+          <a class="key solid" href="https://mihwar.cloud" target="_blank" rel="noopener">mihwar.cloud <Icon name="arrow-up-right" /></a>
+          {showIntro && <a class="key" href="/work/mihwar">Case file <Icon name="arrow" /></a>}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ms-progress" aria-hidden="true"><i data-hs-bar></i></div>
+</div>
+
+<style>
+  .ms { display: grid; gap: 18px; }
+  .ms-viewport { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .ms-viewport::-webkit-scrollbar { display: none; }
+  .motion .ms-viewport { overflow: hidden; scroll-snap-type: none; }
+  .ms-track { display: flex; gap: 16px; width: max-content; padding: 0 var(--gutter); }
+  .ms-panel {
+    position: relative; overflow: hidden; scroll-snap-align: start; flex: none;
+    width: clamp(280px, 30vw, 400px); min-height: min(64svh, 520px);
+    display: flex; flex-direction: column; gap: 12px; padding: 24px;
+    border: 1px solid var(--line-2); background: var(--bg);
+  }
+  .ms-intro { width: clamp(300px, 44vw, 620px); border-color: transparent; padding-left: 0; background: transparent; justify-content: flex-end; overflow: visible; }
+  .ms-title { font-size: clamp(min(52px, 14.4vw), 6.4vw, 104px); color: var(--signal); }
+  .ms-line { color: var(--ink-2); font-size: 17px; max-width: 44ch; }
+  .ms-traction { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 24px; margin: 8px 0; }
+  .ms-traction li { display: grid; gap: 2px; }
+  .ms-traction b { font-size: clamp(min(36px, 10.0vw), 4vw, 56px); line-height: 1; }
+  .ms-traction span { font-size: 13px; color: var(--ink-3); }
+  .ms-hint { margin-top: 8px; color: var(--signal); }
+  .ms-idx { display: block; font-size: clamp(min(96px, 26.7vw), 11vw, 168px); line-height: 0.85; color: transparent; -webkit-text-stroke: 1.2px var(--line-3); pointer-events: none; transition: -webkit-text-stroke-color 0.4s, color 0.4s; }
+  .ms-mod.on .ms-idx { -webkit-text-stroke-color: var(--signal); }
+  .ms-mlabel { display: flex; justify-content: space-between; }
+  .ms-mtitle { font-size: clamp(min(26px, 7.2vw), 2.6vw, 36px); margin-top: auto; }
+  .ms-mtext { color: var(--ink-2); font-size: 15.5px; max-width: 30ch; position: relative; }
+  .ms-meter { display: block; height: 2px; background: var(--line-2); margin-top: 10px; position: relative; }
+  .ms-meter i { position: absolute; inset: 0; background: var(--signal); transform-origin: 0 50%; }
+  .ms-mod { transition: border-color 0.4s; }
+  .ms-mod.on { border-color: var(--signal); }
+  .ms-outro { justify-content: flex-end; background: var(--signal); color: var(--signal-ink); border-color: var(--signal); }
+  .ms-outro .label { color: var(--signal-ink); }
+  .ms-otitle { font-size: clamp(min(40px, 11.1vw), 4.4vw, 64px); }
+  .ms-outro .key { border-color: var(--signal-ink); color: var(--signal-ink); }
+  .ms-outro .key.solid { background: var(--signal-ink); color: var(--signal); }
+  .ms-outro .key::before { background: var(--ink); }
+  .ms-progress { margin: 0 var(--gutter); height: 2px; background: var(--line-2); position: relative; }
+  .ms-progress i { position: absolute; inset: 0; background: var(--signal); transform-origin: 0 50%; transform: scaleX(0); }
+
+  @media (max-width: 760px) {
+    .ms-panel { width: 78vw; min-height: 0; height: min(58svh, 460px); padding: 20px; }
+    .ms-idx { font-size: 92px; }
+    .ms-title { font-size: 15vw; }
+    .ms-intro { width: 86vw; padding-left: 0; }
+    .ms-traction { gap: 16px; }
+    .ms-line { font-size: 15px; }
+  }
+</style>

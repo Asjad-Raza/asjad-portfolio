@@ -1,0 +1,40 @@
+---
+import CaseFile from '../../layouts/CaseFile.astro';
+import MihwarScene from '../../components/MihwarScene.astro';
+import { featured } from '../../data/site';
+const project = featured.find((f) => f.slug === 'mihwar')!;
+const points = [
+  'Each organisation is isolated in its own workspace, on its own subdomain.',
+  'Money is handled with care: double-entry books, GST never counted as revenue, every sale traceable to the ledger.',
+  'Phone-first screens, so an owner can bill at the counter or check the day from home.',
+  'Designed and built solo, using AI-assisted development (Claude Code) as a daily tool.',
+];
+---
+<CaseFile project={project} link={{ href: 'https://mihwar.cloud', label: 'Visit mihwar.cloud' }} pinScene={false}>
+  <MihwarScene slot="scene" showIntro={false} />
+  <Fragment slot="extra">
+    <div class="cf-row" data-reveal="up">
+      <p class="cf-k mono"><span class="sig">§02.1</span> Traction</p>
+      <ul class="trac">
+        <li><b class="display" data-count="5">5</b><span>organisations live</span></li>
+        <li><b class="display" data-count="3">3</b><span>paying businesses: a restaurant, a retailer, an online seller</span></li>
+        <li><b class="display" data-count="2">2</b><span>NGOs collecting donations</span></li>
+      </ul>
+    </div>
+    <div class="cf-row" data-reveal="up">
+      <p class="cf-k mono"><span class="sig">§02.2</span> Principles</p>
+      <ul class="pts" data-stagger>{points.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </Fragment>
+</CaseFile>
+
+<style>
+  .trac { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .trac li { display: grid; gap: 4px; align-content: start; }
+  .trac b { font-size: clamp(min(48px, 13.3vw), 6vw, 88px); line-height: 1; color: var(--signal); }
+  .trac span { color: var(--ink-2); font-size: 15px; }
+  .pts { display: grid; }
+  .pts li { position: relative; padding: 12px 0 12px 24px; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 17px; }
+  .pts li::before { content: '+'; position: absolute; left: 0; color: var(--signal); font-family: var(--f-mono); }
+  @media (max-width: 760px) { .trac { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,126 @@
+---
+// Scroll-driven illustration of the receipt check. Synthetic receipt, no client data.
+// Markup is the finished state; the motion script rewinds it and plays it against scroll.
+const items = [
+  ['Flat white ×2', '9.60'],
+  ['Avocado toast', '16.50'],
+  ['Orange juice', '7.20'],
+  ['Croissant', '5.40'],
+];
+const json = [
+  '{',
+  '  "merchant": "Harbourside Café",',
+  '  "date": "2026-11-14",',
+  '  "total": 38.70,',
+  '  "currency": "NZD"',
+  '}',
+];
+---
+<div class="fs" data-fraud>
+  <ol class="fs-stages mono" aria-hidden="true">
+    {['Read', 'Extract', 'Compare', 'Decide'].map((s, i) => (
+      <li class="on" data-fs-stage><span>0{i + 1}</span>{s}</li>
+    ))}
+  </ol>
+
+  <div class="fs-body">
+    <div class="fs-receipt" data-fs-receipt aria-hidden="true">
+      <p class="fs-merchant hit" data-fs-row="merchant">HARBOURSIDE CAFÉ</p>
+      <p class="fs-sub">12 Quay St · Wellington</p>
+      <p class="fs-sub hit" data-fs-row="date">14/11/2026 · 09:42</p>
+      <div class="fs-rule"></div>
+      {items.map(([n, p]) => <p class="fs-line"><span>{n}</span><span>{p}</span></p>)}
+      <div class="fs-rule"></div>
+      <p class="fs-line fs-muted"><span>GST incl. (15%)</span><span>5.05</span></p>
+      <p class="fs-line fs-total hit" data-fs-row="total"><span>TOTAL NZD</span><span>38.70</span></p>
+      <div class="fs-rule"></div>
+      <p class="fs-sub">Paid · EFTPOS ****4417</p>
+      <div class="fs-scan" data-fs-scan></div>
+      <div class="fs-stamp" data-fs-stamp>Flagged</div>
+    </div>
+
+    <div class="fs-panel">
+      <div class="fs-claim">
+        <span class="label">User claimed</span>
+        <b class="mono" data-fs-claim>$83.70</b>
+      </div>
+      <div class="fs-json-wrap">
+        <p class="label fs-json-head">model output · qwen2.5-vl · on-prem</p>
+        <pre class="fs-json mono" data-fs-json>{json.map((l) => <span>{l}</span>)}</pre>
+      </div>
+      <div class="fs-compare mono" data-fs-compare>
+        <span>claimed <b>83.70</b></span><span class="neq">≠</span><span>read <b>38.70</b></span>
+      </div>
+      <div class="fs-verdict mono" data-fs-verdict>⚑ Flagged for human review</div>
+    </div>
+  </div>
+  <p class="label fs-note">Illustration · synthetic receipt · no client data or code</p>
+</div>
+
+<style>
+  .fs { display: grid; gap: 16px; }
+  .fs-stages { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .fs-stages li { padding: 8px 0 8px; border-top: 2px solid var(--line-2); color: var(--ink-4); transition: color 0.3s, border-color 0.3s; }
+  .fs-stages li span { margin-right: 8px; }
+  .fs-stages li.on { color: var(--ink); border-color: var(--signal); }
+
+  .fs-body { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 18px; align-items: start; }
+  .fs-receipt {
+    position: relative; overflow: hidden; padding: 20px 18px 24px;
+    background: #f4f1e8; color: #222; font: 12px/1.6 var(--f-mono);
+    -webkit-mask: radial-gradient(5px at 50% 100%, #0000 98%, #000) 50% / 12px 100%;
+            mask: radial-gradient(5px at 50% 100%, #0000 98%, #000) 50% / 12px 100%;
+  }
+  .fs-merchant { text-align: center; font-weight: 800; letter-spacing: 0.1em; font-size: 13.5px; }
+  .fs-sub { text-align: center; color: #666; font-size: 11px; }
+  .fs-rule { border-top: 1.5px dashed #bdb8aa; margin: 9px 0; }
+  .fs-line { display: flex; justify-content: space-between; gap: 8px; }
+  .fs-muted { color: #777; }
+  .fs-total { font-weight: 800; font-size: 13.5px; }
+  .hit { outline: 1.5px solid #6b8f00; outline-offset: 2px; background: rgb(200 245 66 / 0.35); }
+  .fs-scan { position: absolute; left: 0; right: 0; top: 0; height: 56px; opacity: 0; pointer-events: none; background: linear-gradient(180deg, transparent, rgb(200 245 66 / 0.25) 75%, rgb(160 205 30 / 0.95) 97%, transparent); }
+  .fs-stamp {
+    position: absolute; right: 10px; top: 42%; padding: 6px 14px; border: 3px solid var(--warn); color: var(--warn);
+    font: 800 22px var(--f-display); font-stretch: 125%; text-transform: uppercase; letter-spacing: 0.04em;
+    transform: rotate(-12deg); background: rgb(244 241 232 / 0.85);
+  }
+
+  .fs-panel { display: grid; gap: 12px; }
+  .fs-claim { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border: 1px dashed var(--line-3); }
+  .fs-claim b { font-size: 20px; color: var(--ink); }
+  .fs-json-wrap { border: 1px solid var(--line-2); background: var(--panel); }
+  .fs-json-head { padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 10.5px; }
+  .fs-json { padding: 12px; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); display: grid; overflow: hidden; }
+  .fs-json span { white-space: pre; }
+  .fs-compare { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line-2); font-size: 13px; color: var(--ink-3); }
+  .fs-compare b { color: var(--ink); font-size: 16px; }
+  .neq { color: var(--warn); font-size: 22px; font-weight: 700; }
+  .fs-verdict { padding: 13px 14px; background: var(--warn-dim); border: 1px solid var(--warn); color: var(--warn); font-weight: 700; font-size: 13.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .fs-note { font-size: 10.5px; color: var(--ink-4); }
+
+  @media (max-width: 760px) {
+    .fs { gap: 10px; }
+    .fs-body { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 10px; }
+    .fs-receipt { padding: 12px 10px 16px; font-size: 9px; }
+    .fs-merchant, .fs-total { font-size: 10px; }
+    .fs-sub { font-size: 8.5px; }
+    .fs-rule { margin: 5px 0; }
+    .fs-stamp { font-size: 14px; padding: 4px 8px; border-width: 2px; right: 4px; }
+    .fs-panel { gap: 8px; }
+    .fs-claim { padding: 8px 10px; flex-direction: column; align-items: flex-start; gap: 2px; }
+    .fs-claim b { font-size: 16px; }
+    .fs-json { font-size: 9px; padding: 8px; line-height: 1.55; }
+    .fs-json-head { font-size: 8.5px; padding: 6px 8px; letter-spacing: 0.06em; }
+    .fs-compare { font-size: 10px; padding: 8px 10px; flex-wrap: wrap; }
+    .fs-compare b { font-size: 12px; }
+    .neq { font-size: 16px; }
+    .fs-verdict { font-size: 10.5px; padding: 9px 10px; }
+    .fs-stages { font-size: 9.5px; letter-spacing: 0.08em; }
+    .fs-stages li span { margin-right: 4px; }
+  }
+  @media (max-width: 400px) {
+    .fs-receipt { font-size: 8.5px; padding: 12px 8px 16px; }
+    .fs-merchant { letter-spacing: 0.04em; }
+    .fs-json { font-size: 8.4px; padding: 8px 6px; }
+  }
+</style>

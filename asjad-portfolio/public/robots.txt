@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://asjad-raza.pages.dev/sitemap-index.xml

@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import Rule from '../components/Rule.astro';
+import Icon from '../components/Icon.astro';
+import { aboutLong, person, credentials } from '../data/site';
+import { hasCv, cvHref } from '../lib/cv';
+const credTag: Record<string, string> = { Certification: 'CERT', Award: 'AWARD', Education: 'EDU' };
+const [first, ...rest] = aboutLong;
+---
+<Base title={`About | ${person.name}`} description={first}>
+  <section class="ab" data-section="04 / About">
+    <div class="wrap">
+      <Rule num="04" title="README.md" meta="full" />
+      <h1 class="display ab-h" data-reveal="up">I make AI useful by building <span class="sig">everything around it.</span></h1>
+      <div class="ab-grid">
+        <div class="ab-copy">
+          <p class="ab-first" data-words-scrub>{first}</p>
+          {rest.map((para) => <p class="ab-p" data-reveal="up">{para}</p>)}
+          <div class="keys" data-reveal="up">
+            <a class="key solid" href="/#work" data-magnetic>See the work <Icon name="arrow" /></a>
+            {hasCv ? (
+              <a class="key" href={cvHref} download><Icon name="download" /> CV</a>
+            ) : (
+              <a class="key" href={person.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+            )}
+          </div>
+        </div>
+        <aside class="ab-side">
+          <dl class="ab-facts mono" data-stagger>
+            <div><dt>name</dt><dd>{person.name}</dd></div>
+            <div><dt>role</dt><dd>AI Engineer · Quadrant Technologies</dd></div>
+            <div><dt>based</dt><dd>{person.location}</dd></div>
+            <div><dt>open_to</dt><dd>India, New Zealand</dd></div>
+            <div><dt>contact</dt><dd><a href={`mailto:${person.email}`}>{person.email}</a></dd></div>
+          </dl>
+          <ul class="ab-creds" data-stagger>
+            {credentials.map((c) => (
+              <li><span class="mono sig">{credTag[c.kind] ?? c.kind}</span><span>{c.title}</span></li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <Contact />
+</Base>
+
+<style>
+  .ab { padding: clamp(48px, 8vw, 110px) 0 clamp(80px, 10vw, 140px); }
+  .ab-h { font-size: clamp(min(38px, 10.6vw), 6.6vw, 104px); max-width: 16ch; margin-bottom: clamp(40px, 6vw, 80px); }
+  .ab-grid { display: grid; grid-template-columns: 1.5fr 0.8fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .ab-copy { display: grid; gap: 26px; }
+  .ab-first { font-size: clamp(min(22px, 6.1vw), 2.6vw, 34px); line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; }
+  .ab-p { color: var(--ink-2); font-size: 18px; line-height: 1.75; max-width: 64ch; }
+  .ab-side { position: sticky; top: 90px; display: grid; gap: 28px; }
+  .ab-facts { display: grid; font-size: 13px; border-top: 1px solid var(--line-2); }
+  .ab-facts div { display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .ab-facts dt { color: var(--signal); }
+  .ab-facts dd { margin: 0; color: var(--ink-2); word-break: break-word; }
+  .ab-facts a { color: var(--ink); }
+  .ab-creds { display: grid; gap: 8px; }
+  .ab-creds li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 14px; border: 1px solid var(--line-2); background: var(--panel); font-size: 14.5px; font-weight: 600; }
+  .ab-creds li span:first-child { font-size: 11px; letter-spacing: 0.16em; padding-top: 3px; }
+  @media (max-width: 960px) { .ab-grid { grid-template-columns: 1fr; } .ab-side { position: static; } }
+</style>

@@ -1,0 +1,110 @@
+---
+import Icon from './Icon.astro';
+import { person, proof } from '../data/site';
+import { hasCv, cvHref } from '../lib/cv';
+const SEGMENTS = 24;
+---
+<section class="hero" data-section="00 / Index" aria-labelledby="hero-name">
+  <canvas class="hero-ascii" data-ascii aria-hidden="true"></canvas>
+
+  <div class="wrap hero-inner">
+    <div class="hero-top" data-reveal="up">
+      <p class="label">[00] Portfolio · 2026</p>
+      <p class="label hero-status"><span class="live"></span> <b>Available</b> · AI Engineer roles · India &amp; New Zealand</p>
+    </div>
+
+    <h1 id="hero-name" class="display d-xl hero-name">
+      <span class="hn hn-1" data-decode="hero">Asjad</span>
+      <span class="hn hn-2"><span data-decode="hero">Raza</span><i class="caret" aria-hidden="true"></i></span>
+    </h1>
+
+    <div class="hero-grid">
+      <div class="hg-cell" data-reveal="up" data-delay="0.5">
+        <p class="label">Role</p>
+        <p class="hg-role">AI Engineer<br /><span>LLM · Vision · Agentic systems</span></p>
+      </div>
+      <div class="hg-cell" data-reveal="up" data-delay="0.6">
+        <p class="label">Brief</p>
+        <p class="hg-brief">{person.tagline}</p>
+      </div>
+      <div class="hg-cell" data-reveal="up" data-delay="0.7">
+        <p class="label">Actions</p>
+        <div class="keys">
+          <a class="key solid" href="#work" data-magnetic>View work <Icon name="arrow" /></a>
+          {hasCv ? (
+            <a class="key" href={cvHref} download data-magnetic><Icon name="download" /> CV</a>
+          ) : (
+            <a class="key" href={`mailto:${person.email}`} data-magnetic><Icon name="mail" /> Email</a>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <ul class="meters" data-stagger>
+      {proof.map((p) => (
+        <li class="meter">
+          <p class="label">{p.key}</p>
+          <p class="m-val">
+            <span data-count={p.value} data-decimals={p.decimals}>{p.value.toFixed(p.decimals)}</span><span class="m-suf">{p.suffix}</span>
+          </p>
+          <p class="m-lab">{p.label}</p>
+          <div class="m-seg" data-meter>
+            {Array.from({ length: SEGMENTS }, (_, i) => <i class:list={{ on: i < Math.round(p.level * SEGMENTS) }}></i>)}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; min-height: calc(100svh - var(--top)); display: grid; align-items: end; overflow: hidden; padding: 28px 0 56px; }
+  .hero-ascii { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgb(11 12 11 / 0.2), rgb(11 12 11 / 0) 30%, rgb(11 12 11 / 0.75) 75%, var(--bg)); }
+  .hero-inner { display: grid; gap: clamp(28px, 4vw, 44px); }
+  .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+  .hero-status { display: inline-flex; align-items: center; gap: 10px; }
+  .hero-name { display: grid; margin: clamp(20px, 6vh, 80px) 0 0; }
+  .hn { display: block; white-space: nowrap; }
+  :global(.motion) .hn { opacity: 0; }
+  .hn-2 { justify-self: end; display: inline-flex; align-items: flex-end; color: var(--signal); }
+  .caret { display: inline-block; width: 0.42em; height: 0.78em; margin-left: 0.06em; margin-bottom: 0.04em; background: var(--signal); animation: caret 1.05s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.3fr 1fr; border-top: 1px solid var(--line-2); }
+  .hg-cell { display: grid; gap: 12px; align-content: start; padding: 20px 24px 6px 0; }
+  .hg-cell + .hg-cell { padding-left: 24px; border-left: 1px solid var(--line); }
+  .hg-role { font-family: var(--f-display); font-stretch: 112%; font-weight: 700; font-size: 22px; line-height: 1.15; text-transform: uppercase; }
+  .hg-role span { color: var(--ink-3); font-size: 15px; font-weight: 600; }
+  .hg-brief { font-size: 19px; line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
+
+  .meters { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line-2); background: rgb(11 12 11 / 0.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .meter { padding: 18px 20px; display: grid; gap: 6px; }
+  .meter + .meter { border-left: 1px solid var(--line-2); }
+  .m-val { font-family: var(--f-display); font-stretch: 125%; font-weight: 800; font-size: clamp(min(34px, 9.4vw), 4.2vw, 58px); line-height: 1; font-variant-numeric: tabular-nums; }
+  .m-suf { color: var(--signal); }
+  .m-lab { font-size: 14px; color: var(--ink-3); }
+  .m-seg { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; margin-top: 8px; }
+  .m-seg i { height: 10px; background: var(--line-2); }
+  .m-seg i.on { background: var(--signal); }
+
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr 1fr; }
+    .hg-cell:nth-child(2) { border-left: 1px solid var(--line); }
+    .hg-cell:nth-child(3) { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 8px; }
+    .meters { grid-template-columns: 1fr 1fr; }
+    .meter:nth-child(3) { border-left: 0; }
+    .meter:nth-child(n + 3) { border-top: 1px solid var(--line-2); }
+  }
+  @media (max-width: 600px) {
+    .hero { align-items: start; padding-top: 18px; }
+    .d-xl.hero-name { font-size: 20vw; margin-top: 4vh; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hg-cell, .hg-cell + .hg-cell { padding: 16px 0 4px; border-left: 0; }
+    .hg-cell + .hg-cell { border-top: 1px solid var(--line); }
+    .hg-cell:nth-child(3) { margin-top: 0; }
+    .meter { padding: 14px; }
+    .m-seg { grid-template-columns: repeat(12, 1fr); }
+    .m-seg i:nth-child(n + 13) { display: none; }
+  }
+</style>

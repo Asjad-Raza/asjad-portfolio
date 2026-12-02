@@ -1,0 +1,114 @@
+---
+import Base from './Base.astro';
+import Icon from '../components/Icon.astro';
+import Contact from '../components/Contact.astro';
+import { featured, person, type Project } from '../data/site';
+
+interface Props { project: Project; link?: { href: string; label: string }; pinScene?: boolean }
+const { project: p, link, pinScene = true } = Astro.props;
+const idx = featured.findIndex((f) => f.slug === p.slug);
+const next = featured[(idx + 1) % featured.length];
+---
+<Base title={`${p.title} | ${person.name}`} description={p.oneLiner}>
+  <section class="cf-hero" data-section={`Case file / ${p.code}`}>
+    <div class="wrap cf-hero-inner">
+      <div class="cf-top" data-reveal="up">
+        <a href="/#work" class="label cf-back">← All work</a>
+        <p class="label"><span class="sig">Case file · {p.code}</span> · {p.kicker}</p>
+      </div>
+      <h1 class="display cf-title" data-decode="hero">{p.title}</h1>
+      <p class="lead cf-line" data-reveal="up" data-delay="0.3">{p.oneLiner}</p>
+      <dl class="cf-meta mono" data-stagger>
+        <div><dt>Client</dt><dd>{p.client}</dd></div>
+        <div><dt>Status</dt><dd><span class="live"></span> {p.status}</dd></div>
+        <div><dt>Result</dt><dd class="sig">{p.metric.value} · {p.metric.label}</dd></div>
+        <div><dt>Stack</dt><dd>{p.stack.join(' / ')}</dd></div>
+      </dl>
+      {link && (
+        <div data-reveal="up" data-delay="0.5">
+          <a class="key solid" href={link.href} target="_blank" rel="noopener" data-magnetic>{link.label} <Icon name="arrow-up-right" /></a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {pinScene ? (
+    <section class="cf-scene" data-section={`${p.code} / Scene`}>
+      <div class="cf-pin" data-exp-pin>
+        <div class="wrap" data-exp-scene><slot name="scene" /></div>
+      </div>
+    </section>
+  ) : (
+    <section class="cf-scene-free" data-section={`${p.code} / Scene`}><slot name="scene" /></section>
+  )}
+
+  <section class="cf-body" data-section={`${p.code} / Notes`}>
+    <div class="wrap">
+      <div class="cf-row" data-reveal="up">
+        <p class="cf-k mono"><span class="sig">§01</span> Problem</p>
+        <p class="cf-v">{p.problem}</p>
+      </div>
+      <div class="cf-row" data-reveal="up">
+        <p class="cf-k mono"><span class="sig">§02</span> What I built</p>
+        <p class="cf-v">{p.built}</p>
+      </div>
+      <slot name="extra" />
+      <div class="cf-row cf-result" data-reveal="up">
+        <p class="cf-k mono"><span>§03</span> Result</p>
+        <p class="cf-v">{p.result}</p>
+      </div>
+    </div>
+  </section>
+
+  <a class="cf-next" href={`/work/${next.slug}`}>
+    <span class="wrap cf-next-inner">
+      <span class="label">Next case file · {next.code}</span>
+      <span class="display cf-next-title">{next.title} <Icon name="arrow" size={48} /></span>
+    </span>
+  </a>
+
+  <Contact />
+</Base>
+
+<style is:global>
+  .cf-hero { padding: clamp(40px, 7vw, 100px) 0 clamp(40px, 6vw, 72px); }
+  .cf-hero-inner { display: grid; gap: 24px; justify-items: start; }
+  .cf-top { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+  .cf-back { text-decoration: none; }
+  .cf-back:hover { color: var(--signal); }
+  .cf-title { font-size: clamp(min(40px, 11.1vw), 7.4vw, 120px); max-width: 14ch; }
+  .cf-line { max-width: 60ch; }
+  .cf-meta { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); font-size: 12.5px; }
+  .cf-meta div { padding: 14px 16px 14px 0; display: grid; gap: 6px; align-content: start; }
+  .cf-meta div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+  .cf-meta dt { color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.12em; }
+  .cf-meta dd { margin: 0; display: flex; gap: 8px; align-items: center; color: var(--ink); line-height: 1.5; }
+  .cf-pin { min-height: calc(100svh - var(--top)); display: grid; align-items: center; padding: 24px 0; }
+  .cf-scene-free { padding: 24px 0 40px; }
+  .cf-body { padding: clamp(60px, 9vw, 120px) 0; }
+  .cf-body .wrap { display: grid; gap: 0; }
+  .cf-row { display: grid; grid-template-columns: 260px 1fr; gap: 28px; padding: 32px 0; border-top: 1px solid var(--line-2); }
+  .cf-k { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+  .cf-k span { margin-right: 8px; }
+  .cf-v { font-size: clamp(18px, 1.9vw, 23px); line-height: 1.55; color: var(--ink); max-width: 62ch; }
+  .cf-result { background: var(--signal); color: var(--signal-ink); padding: 32px; border-top: 0; margin-top: 12px; }
+  .cf-result .cf-k, .cf-result .cf-v { color: var(--signal-ink); }
+  .cf-next { display: block; text-decoration: none; border-top: 1px solid var(--line-2); padding: clamp(48px, 7vw, 96px) 0; position: relative; overflow: hidden; isolation: isolate; }
+  .cf-next::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--panel); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 0.6s var(--ease); }
+  .cf-next:hover::before { transform: scaleY(1); }
+  .cf-next-inner { display: grid; gap: 14px; }
+  .cf-next-title { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3em; font-size: clamp(min(28px, 7vw), 6vw, 96px); transition: color 0.3s; }
+  .cf-next:hover .cf-next-title { color: var(--signal); }
+  .cf-next-title svg { width: 0.7em; height: 0.7em; transition: transform 0.4s var(--ease); }
+  .cf-next:hover .cf-next-title svg { transform: translateX(14px); }
+  @media (max-width: 1000px) {
+    .cf-pin { min-height: 0; display: block; }
+    .cf-meta { grid-template-columns: 1fr 1fr; }
+    .cf-meta div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .cf-meta div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 760px) {
+    .cf-row { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
+    .cf-result { padding: 22px; }
+  }
+</style>

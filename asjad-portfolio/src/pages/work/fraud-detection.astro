@@ -1,0 +1,36 @@
+---
+import CaseFile from '../../layouts/CaseFile.astro';
+import FraudScene from '../../components/FraudScene.astro';
+import { featured } from '../../data/site';
+const project = featured.find((f) => f.slug === 'fraud-detection')!;
+const steps = [
+  ['Upload', 'A user uploads a receipt or invoice and types in the amount they are claiming.'],
+  ['Read', 'A vision-language model reads the image on local hardware. Nothing goes to an outside API.'],
+  ['Extract', 'The model returns the key values as structured data: merchant, date and total.'],
+  ['Compare', 'The service checks the extracted values against what the user entered.'],
+  ['Decide', 'Matches pass straight through. Mismatches are flagged for a person to review.'],
+];
+---
+<CaseFile project={project}>
+  <FraudScene slot="scene" />
+  <Fragment slot="extra">
+    <div class="cf-row" data-reveal="up">
+      <p class="cf-k mono"><span class="sig">§02.1</span> How a receipt is checked</p>
+      <ol class="flow" data-stagger>
+        {steps.map(([t, d], i) => <li><span class="mono sig">0{i + 1}</span><b>{t}</b><p>{d}</p></li>)}
+      </ol>
+    </div>
+    <div class="cf-row" data-reveal="up">
+      <p class="cf-k mono"><span class="sig">§02.2</span> Why local</p>
+      <p class="cf-v">Receipts and invoices carry financial details the client didn't want leaving its own systems. Running the model on-premise kept every document in-house, with no per-call API cost.</p>
+    </div>
+  </Fragment>
+</CaseFile>
+
+<style>
+  .flow { display: grid; }
+  .flow li { display: grid; grid-template-columns: 40px 140px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .flow b { font-family: var(--f-display); font-stretch: 112%; text-transform: uppercase; font-size: 17px; }
+  .flow p { color: var(--ink-2); font-size: 16px; }
+  @media (max-width: 760px) { .flow li { grid-template-columns: 32px 1fr; } .flow p { grid-column: 2; } }
+</style>

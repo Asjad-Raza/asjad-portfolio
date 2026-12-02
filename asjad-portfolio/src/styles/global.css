@@ -1,0 +1,137 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/instrument-sans/wdth.css';
+@import '@fontsource-variable/jetbrains-mono';
+
+/*
+  Instrument panel.
+  Near-black, warm white ink, ONE signal colour (acid lime) for anything live, verified or
+  actionable, and a single warning orange reserved for "flagged". Nothing else gets colour,
+  which is what keeps it from looking like a template.
+*/
+:root {
+  --bg: #0b0c0b;
+  --bg-2: #0f110f;
+  --panel: #131513;
+  --panel-2: #191c19;
+  --ink: #edebe4;
+  --ink-2: #b9b7ae;
+  --ink-3: #8a8981;
+  --ink-4: #4b4b46;
+  --line: rgb(237 235 228 / 0.09);
+  --line-2: rgb(237 235 228 / 0.16);
+  --line-3: rgb(237 235 228 / 0.3);
+  --signal: #c8f542;
+  --signal-2: #b3e02c;
+  --signal-dim: rgb(200 245 66 / 0.12);
+  --signal-ink: #0b0c0b;
+  --warn: #ff7a3d;
+  --warn-dim: rgb(255 122 61 / 0.13);
+  --f-display: 'Archivo Variable', 'Arial Black', sans-serif;
+  --f-body: 'Instrument Sans Variable', system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1360px;
+  --top: 56px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0; min-height: 100vh;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 17px; line-height: 1.6; font-stretch: 100%;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+p, h1, h2, h3, h4, ul, ol, dl, dd, figure, pre { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+::selection { background: var(--signal); color: var(--signal-ink); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 300; padding: 10px 14px; background: var(--signal); color: var(--signal-ink); font: 600 14px var(--f-mono); text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* faint measuring grid behind everything */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 88px 88px; background-position: -1px -1px;
+  -webkit-mask: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 80%);
+          mask: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 80%);
+  opacity: 0.55;
+}
+
+/* ---------- layout ---------- */
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.section { position: relative; padding: clamp(88px, 13vw, 170px) 0; }
+
+/* ---------- type ---------- */
+.display {
+  font-family: var(--f-display); font-stretch: 125%; font-weight: 800; text-transform: uppercase;
+  line-height: 0.88; letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+.d-xl { font-size: clamp(min(56px, 15.6vw), 15vw, 248px); }
+.d-l { font-size: clamp(min(40px, 11.1vw), 8.4vw, 132px); }
+.d-m { font-size: clamp(min(32px, 8.9vw), 5.2vw, 80px); }
+.d-s { font-size: clamp(min(24px, 6.7vw), 3vw, 42px); }
+.mono { font-family: var(--f-mono); }
+.label {
+  font-family: var(--f-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.label b { color: var(--ink); font-weight: 600; }
+.sig { color: var(--signal); }
+.lead { font-size: clamp(18px, 2vw, 22px); line-height: 1.55; color: var(--ink-2); }
+.outline { color: transparent; -webkit-text-stroke: 1.2px var(--line-3); }
+
+/* section rule: [01] ───────── TITLE ─── 03 ITEMS */
+.rule {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px;
+  font-family: var(--f-mono); font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3);
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+.rule-line { height: 1px; background: var(--line-2); transform-origin: 0 50%; }
+.rule-num { color: var(--signal); }
+.rule-title { color: var(--ink); }
+
+/* ---------- keys (buttons) ---------- */
+.key {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px;
+  border: 1px solid var(--line-3); background: transparent; color: var(--ink);
+  font: 600 13.5px var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; cursor: pointer;
+  transition: color 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+.key::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--signal);
+  transform: scaleX(0); transform-origin: 100% 50%; transition: transform 0.45s var(--ease);
+}
+.key:hover { color: var(--signal-ink); border-color: var(--signal); }
+.key:hover::before { transform: scaleX(1); transform-origin: 0 50%; }
+.key.solid { background: var(--signal); color: var(--signal-ink); border-color: var(--signal); }
+.key.solid::before { background: var(--ink); }
+.key svg { width: 16px; height: 16px; flex: none; }
+.keys { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* tags as plain mono text with separators, not pills */
+.stack { display: flex; flex-wrap: wrap; gap: 6px 0; font: 500 12.5px var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.stack li:not(:last-child)::after { content: '/'; margin: 0 10px; color: var(--ink-4); }
+
+/* live dot */
+.live { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); flex: none; }
+.live::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--signal); animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes ping { 75%, 100% { transform: scale(2.8); opacity: 0; } }
+
+/* ---------- motion gating ----------
+   Markup is always the FINAL state. `motion` (set by the head script only when motion is allowed)
+   hides what will animate in; the motion script reveals it. A timer removes `motion` if the
+   script never starts, so nothing is ever stuck invisible. */
+.motion [data-reveal], .motion [data-stagger] > * { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

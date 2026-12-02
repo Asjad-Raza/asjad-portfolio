@@ -20,7 +20,7 @@ const safe = (name: string, fn: () => void) => { try { fn(); } catch (e) { conso
    Always on (with or without motion)
    ===================================================================== */
 
-// clocks — Hyderabad and Auckland, for the NZ conversation
+// clocks — Hyderabad, plus where the visitor might be hiring from (Auckland, Sydney, Berlin)
 safe('clocks', () => {
   const fmt = new Map<string, Intl.DateTimeFormat>();
   const tick = () => $$('[data-clock]').forEach((el) => {
@@ -30,6 +30,21 @@ safe('clocks', () => {
   });
   tick();
   setInterval(tick, 15000);
+  // the top bar has room for one extra clock, so it rotates through the hiring regions
+  const zones = [['AKL', 'Pacific/Auckland'], ['SYD', 'Australia/Sydney'], ['BER', 'Europe/Berlin']];
+  $$('[data-clock-cycle]').forEach((el) => {
+    const label = el.querySelector<HTMLElement>('[data-clock-label]');
+    const value = el.querySelector<HTMLElement>('[data-clock]');
+    if (!label || !value) return;
+    let i = 0;
+    setInterval(() => {
+      i = (i + 1) % zones.length;
+      label.textContent = zones[i][0];
+      value.dataset.clock = zones[i][1];
+      tick();
+      if (!reduce) decode(label, { duration: 0.4 });
+    }, 4000);
+  });
 });
 
 // menu

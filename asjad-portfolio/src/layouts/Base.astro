@@ -21,7 +21,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: person.name,
-  jobTitle: 'AI Engineer',
+  jobTitle: 'Full Stack AI Engineer',
   url: Astro.site?.href,
   email: `mailto:${person.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressCountry: 'IN' },
@@ -103,14 +103,14 @@ const jsonLd = {
       <a href="/" class="tb-id" aria-label={`${person.name}, home`}>
         <span class="live"></span>
         <span class="tb-name">{person.name}</span>
-        <span class="tb-role">/ AI Engineer</span>
+        <span class="tb-role">/ Full Stack AI Engineer</span>
       </a>
       <nav class="tb-nav" aria-label="Main">
         {nav.map((n) => <a href={n.href} data-scramble-hover><span class="tb-n">{n.n}</span>{n.label}</a>)}
       </nav>
       <div class="tb-right">
         <span class="tb-clock" title="Hyderabad"><span class="label">HYD</span> <b data-clock="Asia/Kolkata">--:--</b></span>
-        <span class="tb-clock" title="Auckland"><span class="label">AKL</span> <b data-clock="Pacific/Auckland">--:--</b></span>
+        <span class="tb-clock" data-clock-cycle><span class="label" data-clock-label>AKL</span> <b data-clock="Pacific/Auckland">--:--</b></span>
         {hasCv ? (
           <a class="key tb-cta" href={cvHref} download><Icon name="download" /> CV</a>
         ) : (
@@ -129,7 +129,7 @@ const jsonLd = {
         {nav.map((n, i) => <a href={n.href} style={`--i:${i}`}><span class="mono">{n.n}</span>{n.label}</a>)}
       </nav>
       <div class="menu-foot">
-        <p class="label">HYD <b data-clock="Asia/Kolkata">--:--</b> · AKL <b data-clock="Pacific/Auckland">--:--</b></p>
+        <p class="label">HYD <b data-clock="Asia/Kolkata">--:--</b> · SYD <b data-clock="Australia/Sydney">--:--</b> · AKL <b data-clock="Pacific/Auckland">--:--</b> · BER <b data-clock="Europe/Berlin">--:--</b></p>
         <div class="keys">
           <a class="key solid" href={`mailto:${person.email}`}><Icon name="mail" /> Email</a>
           {hasCv && <a class="key" href={cvHref} download><Icon name="download" /> CV</a>}

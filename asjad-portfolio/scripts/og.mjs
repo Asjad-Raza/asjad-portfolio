@@ -39,7 +39,7 @@ const svg = `
   <text x="112" y="126" font-family="${font}" font-size="26" font-weight="700" fill="#0b0c0b" text-anchor="middle">AR</text>
   <text x="80" y="268" font-family="${font}" font-size="92" font-weight="800" fill="#ffffff" letter-spacing="-3">Asjad</text>
   <text x="80" y="366" font-family="${font}" font-size="92" font-weight="800" fill="url(#txt)" letter-spacing="-3">Raza</text>
-  <text x="82" y="430" font-family="${font}" font-size="32" font-weight="600" fill="#e9effa">AI Engineer · LLM, Vision &amp; Agentic Systems</text>
+  <text x="82" y="430" font-family="${font}" font-size="32" font-weight="600" fill="#e9effa">Full Stack AI Engineer · LLM, Vision &amp; Agentic Systems</text>
   <g font-family="${font}" font-size="22" font-weight="600" fill="#a8b8d2">
     <rect x="80" y="486" width="190" height="48" rx="24" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.18"/>
     <text x="175" y="517" text-anchor="middle">98% fraud check</text>

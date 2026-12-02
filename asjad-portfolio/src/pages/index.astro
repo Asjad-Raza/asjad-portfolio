@@ -12,7 +12,7 @@ import { featured, moreWork, capabilities, experience, skills, credentials, abou
 
 const scenes = featured.filter((f) => f.slug !== 'mihwar');
 const tape = ['Qwen2.5-VL', 'Claude API', 'Agent SDK', 'MCP', 'FastAPI', 'Python', 'NestJS', 'React', 'PostgreSQL', 'GCP', 'AWS', 'Donut CORD-v2'];
-const bigTape = ['Ships to production', 'Agentic', 'Vision', 'LLM', 'Full stack', 'Open to NZ'];
+const bigTape = ['Ships to production', 'Agentic', 'Vision', 'LLM', 'Full stack', 'Open to AU · NZ · EU'];
 const credTag: Record<string, string> = { Certification: 'CERT', Award: 'AWARD', Education: 'EDU' };
 const pad = Math.max(...skills.map((g) => g.group.length)) + 2;
 ---
@@ -152,7 +152,7 @@ const pad = Math.max(...skills.map((g) => g.group.length)) + 2;
           <dl class="rm-facts mono" data-stagger>
             <div><dt>name</dt><dd>{person.name}</dd></div>
             <div><dt>based</dt><dd>Hyderabad, India</dd></div>
-            <div><dt>open_to</dt><dd>India, New Zealand</dd></div>
+            <div><dt>open_to</dt><dd>India, Australia, New Zealand, Europe</dd></div>
             <div><dt>now</dt><dd>AI test automation · Fortune 500 US bank</dd></div>
             <div><dt>since</dt><dd>Nov 2023</dd></div>
           </dl>
@@ -166,7 +166,7 @@ const pad = Math.max(...skills.map((g) => g.group.length)) + 2;
             <i class="screw s1"></i><i class="screw s2"></i><i class="screw s3"></i><i class="screw s4"></i>
             <p class="plate-tag mono">{credTag[c.kind] ?? c.kind}</p>
             <p class="plate-title">{c.title}</p>
-            <p class="plate-detail mono">{c.detail}</p>
+            {c.detail && <p class="plate-detail mono">{c.detail}</p>}
           </li>
         ))}
       </ul>
@@ -266,7 +266,7 @@ const pad = Math.max(...skills.map((g) => g.group.length)) + 2;
   .rm-facts dt { color: var(--signal); }
   .rm-facts dd { margin: 0; color: var(--ink-2); }
 
-  .plates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: clamp(64px, 9vw, 110px); perspective: 900px; }
+  .plates { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: clamp(64px, 9vw, 110px); perspective: 900px; }
   .plate {
     position: relative; display: grid; gap: 8px; align-content: start; padding: 26px 22px 24px; min-height: 190px;
     background: linear-gradient(160deg, #1b1e1b, #121412); border: 1px solid var(--line-2);
@@ -283,7 +283,6 @@ const pad = Math.max(...skills.map((g) => g.group.length)) + 2;
     .exp-grid { grid-template-columns: 1fr; }
     .exp-pin { min-height: 0; display: block; }
     .rm-grid { grid-template-columns: 1fr; }
-    .plates { grid-template-columns: 1fr 1fr; }
     .cap { grid-template-columns: 40px 1fr; }
     .cap-body { grid-column: 2; }
   }

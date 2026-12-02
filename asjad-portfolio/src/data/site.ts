@@ -2,12 +2,12 @@
 
 export const person = {
   name: 'Asjad Raza',
-  title: 'AI Engineer · LLM, Vision & Agentic Systems',
+  title: 'Full Stack AI Engineer · LLM, Vision & Agentic Systems',
   location: 'Hyderabad, India',
   email: 'asjadraza66@gmail.com',
   linkedin: 'https://www.linkedin.com/in/asjad-raza',
   linkedinLabel: 'linkedin.com/in/asjad-raza',
-  status: 'Open to AI Engineer roles · India & New Zealand',
+  status: 'Open to roles · India, Australia, New Zealand & Europe',
   tagline: 'I build AI systems that ship, from local vision models to enterprise agent pipelines.',
   roles: ['agentic AI pipelines', 'vision-language models', 'document intelligence', 'full stack products'],
   // Put the résumé at public/Asjad-Raza-CV.pdf — the Download CV button appears only when that file exists.
@@ -15,9 +15,9 @@ export const person = {
 };
 
 export const seo = {
-  title: 'Asjad Raza | AI Engineer · LLM, Vision & Agentic Systems',
+  title: 'Asjad Raza | Full Stack AI Engineer · LLM, Vision & Agentic Systems',
   description:
-    'AI Engineer with 3+ years building LLM, vision-language, and agentic AI systems for enterprise clients in banking and insurance. Anthropic Claude Certified Architect.',
+    'Full Stack AI Engineer with 3+ years building LLM, vision-language, and agentic AI systems for enterprise clients in banking and insurance. Open to roles in India, Australia, New Zealand and Europe.',
 };
 
 export const proof = [
@@ -28,13 +28,13 @@ export const proof = [
 ];
 
 export const aboutShort =
-  "I'm an AI Engineer based in Hyderabad, India, with 3+ years of experience building LLM, vision-language, and agentic systems. I started as a full stack engineer, and that foundation shapes how I work today: I don't stop at a model that works in a notebook. I build the API, the pipeline, the security, and the interface around it, so the AI actually ships.";
+  "I'm a Full Stack AI Engineer based in Hyderabad, India, with 3+ years of experience building LLM, vision-language, and agentic systems. I started as a full stack engineer, and that foundation shapes how I work today: I don't stop at a model that works in a notebook. I build the API, the pipeline, the security, and the interface around it, so the AI actually ships.";
 
 export const aboutLong = [
   "I'm a Software Engineer focused on AI at Quadrant Technologies in Hyderabad, where I design and deliver AI solutions for enterprise clients across banking, insurance, and software.",
   "My work sits where AI meets real business processes. I've built a fully local vision-language pipeline that detects document fraud with 98% accuracy, a multi-stage agent pipeline that automates commercial insurance underwriting, and several client solutions that let businesses choose between local and cloud models based on cost, latency, and scale. I'm currently on an engagement with a Fortune 500 US bank, building a Python-based automated testing framework for their production microservices using AI-assisted development.",
   "I started in full stack engineering, and I still work across the whole stack. I owned a client-facing NestJS backend with 100+ APIs, cleared 500+ security vulnerabilities in a single week, and have mentored 20+ engineers along the way. On my own, I built and launched Mihwar, a multi-tenant SaaS platform that runs day-to-day operations for shops, restaurants, schools, and NGOs. Five organisations use it today.",
-  "I'm an Anthropic Claude Certified Architect and a recipient of Quadrant's Young Talent Award. I'm open to AI Engineer roles, including opportunities in New Zealand.",
+  "I'm an Anthropic Claude Certified Architect, and I've received the Rising Star Award and Quadrant's Young Talent Award. I'm open to Full Stack AI Engineer roles in India, Australia, New Zealand and across Europe.",
 ];
 
 export const capabilities = [
@@ -254,6 +254,11 @@ export const credentials = [
   },
   {
     kind: 'Award',
+    title: 'Rising Star Award',
+    detail: '',
+  },
+  {
+    kind: 'Award',
     title: 'Young Talent Award',
     detail: 'Quadrant Technologies · outstanding technical contributions and client impact',
   },
@@ -288,6 +293,6 @@ export const mihwarModules = [
 
 export const contact = {
   heading: "Let's build something that ships.",
-  line: "I'm open to AI Engineer and LLM Engineer roles in India and New Zealand, and to conversations about AI solutions for your business.",
-  nz: "For New Zealand employers: I'll need an Accredited Employer Work Visa, and I'll prepare and fund my own visa application on receiving an offer.",
+  line: "I'm open to Full Stack AI Engineer, AI Engineer and LLM Engineer roles in India, Australia, New Zealand and Europe, and to conversations about AI solutions for your business.",
+  nz: "Open to relocating to Australia, New Zealand or anywhere in Europe. For roles outside India I'll need an employer-sponsored work visa; for New Zealand that's an Accredited Employer Work Visa, and I'll prepare and fund my own application on receiving an offer.",
 };
